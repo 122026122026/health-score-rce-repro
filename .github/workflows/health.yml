@@ -1,0 +1,17 @@
+name: health-repro
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: slackapi/slack-health-score@v0.2.0-rc.5
+        with:
+          extension: 'js'
+          github_token: ${{ secrets.GITHUB_TOKEN }}
